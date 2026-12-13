@@ -1,4 +1,4 @@
-Add-Type -AssemblyName PresentationFramework
+﻿Add-Type -AssemblyName PresentationFramework
 Add-Type -AssemblyName PresentationCore
 Add-Type -AssemblyName WindowsBase
 [xml]$xaml = @"
@@ -26,17 +26,5 @@ $reader = New-Object System.Xml.XmlNodeReader $xaml
 $window = [Windows.Markup.XamlReader]::Load($reader)
 $canvas = $window.Content
 $canvas.ContextMenu.Items[0].Add_Click({ $window.Close() })
-$canvas.Add_MouseLeftButtonDown({
-    if ($_.ClickCount -ge 2) {
-        $heart = $canvas.Children | Where-Object { $_ -is [System.Windows.Controls.TextBlock] -and $_.Text -eq '♥' } | Select-Object -First 1
-        $heart.Visibility = 'Visible'
-        $timer = New-Object System.Windows.Threading.DispatcherTimer
-        $timer.Interval = [TimeSpan]::FromSeconds(1.4)
-        $timer.Add_Tick({ $heart.Visibility = 'Collapsed'; $timer.Stop() })
-        $timer.Start()
-    } else { $window.DragMove() }
-})
+$canvas.Add_MouseLeftButtonDown({ $window.DragMove() })
 $window.ShowDialog() | Out-Null
-
-
-
