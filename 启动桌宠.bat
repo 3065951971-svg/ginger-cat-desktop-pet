@@ -1,14 +1,9 @@
 @echo off
 cd /d "%~dp0"
-echo === Python location ===
-where python
-echo.
-echo === Python version ===
-python --version
-echo.
-echo === Launching cat ===
-python main.py
-echo.
-echo === Exit code: %errorlevel% ===
-echo Please take a screenshot of this window before closing it.
-pause
+where powershell.exe
+echo Starting desktop pet...
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0main.ps1"
+if errorlevel 1 (
+  echo Desktop pet failed to start. Please send a screenshot of this window.
+  pause
+)
