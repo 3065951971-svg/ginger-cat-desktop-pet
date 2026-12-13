@@ -24,11 +24,11 @@ Add-Type -AssemblyName WindowsBase
 "@
 $reader = New-Object System.Xml.XmlNodeReader $xaml
 $window = [Windows.Markup.XamlReader]::Load($reader)
-$canvas = $window.FindName('RootCanvas')
-$window.FindName('ExitItem').Add_Click({ $window.Close() })
+$canvas = $window.Content
+$canvas.ContextMenu.Items[0].Add_Click({ $window.Close() })
 $canvas.Add_MouseLeftButtonDown({
     if ($_.ClickCount -ge 2) {
-        $heart = $window.FindName('Heart')
+        $heart = $canvas.Children | Where-Object { $_ -is [System.Windows.Controls.TextBlock] -and $_.Text -eq '♥' } | Select-Object -First 1
         $heart.Visibility = 'Visible'
         $timer = New-Object System.Windows.Threading.DispatcherTimer
         $timer.Interval = [TimeSpan]::FromSeconds(1.4)
@@ -37,4 +37,5 @@ $canvas.Add_MouseLeftButtonDown({
     } else { $window.DragMove() }
 })
 $window.ShowDialog() | Out-Null
+
 
